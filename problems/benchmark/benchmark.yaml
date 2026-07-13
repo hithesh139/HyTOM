@@ -1,0 +1,36 @@
+MBB_BEAM:
+  type: BENCHMARK
+  lx: 600.0
+  ly: 100.0
+  lz: 100.0
+  nx: 30
+  ny: 5
+  nz: 5
+  load_mag: -100.0
+  load_disp: -100.0
+
+CANTILEVER_BOTTOM_LINE:
+  type: BENCHMARK
+  lx: 300.0
+  ly: 100.0
+  lz: 100.0
+  load_mag: -100.0
+  load_disp: -100.0
+
+CANTILEVER_CENTER_POINT:
+  type: BENCHMARK
+  lx: 300.0
+  ly: 100.0
+  lz: 100.0
+  load_mag: -100.0
+  load_disp: -100.0
+
+L_BRACKET:
+  type: BENCHMARK
+  lx: 1000.0
+  ly: 1000.0
+  lz: 400.0
+  load_mag: -1000.0
+  load_disp: -400.0
+  thickness_h: 400.0
+  thickness_v: 400.0

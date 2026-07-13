@@ -1,0 +1,85 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["hytom*"]
+
+[project]
+name = "HyTOM"
+version = "0.1.0"
+description = "Nonlinear Multiscale Topology Optimization"
+readme = "README.md"
+requires-python = ">=3.8"
+dependencies = [
+    "jax",
+    "jax[cuda]",
+    "jaxlib",
+    "numpy",
+    "scipy",
+    "matplotlib",
+    "tqdm",
+    "pandas",
+    "pyvis",
+    "networkx",
+    "trimesh",
+    "meshio",
+    "jaxopt",
+    "optimistix",
+    "optax",
+    "flax",
+    "jaxtyping",
+    "typeguard",
+    "pyvista",
+    "optuna",
+    "h5py",
+    "trame",
+    "nlopt",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest",
+    "pytest-cov",
+    "pytest-benchmark",
+    "nbconvert",
+    "black",
+    "isort",
+    "ruff",
+    "mypy",
+]
+docs = [
+    "mkdocs",
+    "mkdocs-material",
+    "pymdown-extensions",
+    "mkdocstrings[python]",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = "test_*.py"
+filterwarnings = [
+    "ignore:JAXopt is no longer maintained:DeprecationWarning",
+]
+
+[tool.ruff]
+line-length = 120
+select = ["E", "F", "B", "I", "N", "UP", "PL"]
+ignore = ["PLR0913", "PLR2004"]
+
+[tool.ruff.isort]
+known-first-party = ["hytom"]
+
+[tool.mypy]
+python_version = "3.8"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = false
+disallow_incomplete_defs = false
+check_untyped_defs = true
+plugins = ["numpy.typing.mypy_plugin"]
+
+[[tool.mypy.overrides]]
+module = ["jax.*", "jaxlib.*", "scipy.*", "matplotlib.*", "tqdm.*", "pandas.*", "pyvis.*", "networkx.*", "trimesh.*", "meshio.*", "jaxopt.*", "optimistix.*", "optax.*", "flax.*", "jaxtyping.*", "typeguard.*", "pyvista.*", "optuna.*", "h5py.*", "trame.*", "nlopt.*"]
+ignore_missing_imports = true

@@ -1,0 +1,27 @@
+BENDING_ELONGATION:
+  type: MULTIMODAL
+  bc_type: DISPLACEMENT
+  lx: 400.0
+  ly: 80.0
+  lz: 80.0
+  load_disp: 40.0
+  bending_y: 40.0
+
+TWISTING_ELONGATION:
+  type: MULTIMODAL
+  bc_type: DISPLACEMENT
+  lx: 400.0
+  ly: 80.0
+  lz: 80.0
+  load_disp: 40.0
+  twist_rad: 3.141592653589793
+
+BENDING_TWISTING:
+  type: MULTIMODAL
+  bc_type: DISPLACEMENT
+  lx: 400.0
+  ly: 80.0
+  lz: 80.0
+  load_disp: 0.0
+  bending_y: 40.0
+  twist_rad: 3.141592653589793
