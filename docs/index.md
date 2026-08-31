@@ -52,13 +52,14 @@ graph TD
 
 ## 📖 Documentation Roadmap
 
-1.  **[Geometry & Lattices](01_geometry_and_lattices.md)**: Generate and mesh complex 3D lattice topologies.
-2.  **[Material Models](02_material_models.md)**: Define hyperelastic constitutive laws and specify formulations.
-3.  **[Data Cleaning](02.5_data_cleaning_and_filtering.md)**: Process and normalize homogenization data for training.
-4.  **[Microscale Analysis](03_microscale_homogenization.md)**: Compute bulk properties from RVE simulations.
-5.  **[Neural Surrogates](04_neural_surrogates.md)**: Train and verify PINN surrogates.
-6.  **[Macroscale Optimization](05_macroscale_optimization.md)**: Run the physics-aware topology optimization.
-7.  **[Abaqus Validation](06_abaqus_validation.md)**: Cross-verify results with commercial FEA.
+1.  **[Geometry & Lattices](geometry_and_lattices.md)**: Generate and mesh complex 3D lattice topologies.
+2.  **[Material Models](material_models.md)**: Define hyperelastic constitutive laws and specify formulations.
+3.  **[Data Cleaning](data_cleaning.md)**: Process and normalize homogenization data for training.
+4.  **[Microscale Analysis](microscale_homogenization.md)**: Compute bulk properties from RVE simulations.
+5.  **[Neural Surrogates](neural_surrogates.md)**: Train and verify PINN surrogates.
+6.  **[Macroscale Optimization](macroscale_optimization.md)**: Run the physics-aware topology optimization.
+
+
 
 ---
 

@@ -1,6 +1,7 @@
-# 1. Geometry and Lattices
+# Geometry and Lattices
 
 The geometry module (`src/hytom/geometry/`) is the foundational engine of HyTOM. It bridges the gap between macroscopic topology optimization and physically realizable 3D architectures, translating density fields into complex microscopic lattice structures.
+
 
 ---
 

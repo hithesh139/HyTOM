@@ -18,4 +18,5 @@ Finally, use your trained surrogate to optimize a global structure (e.g., a cant
 ---
 
 ## 🛠 Prerequisites
-Before starting, ensure you have followed the [Quick Start Guide](../00_quick_start.md) and have a working installation of HyTOM with JAX/Flax.
+Before starting, ensure you have followed the [Quick Start Guide](../quick_start.md) and have a working installation of HyTOM with JAX/Flax.
+

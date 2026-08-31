@@ -11,6 +11,19 @@ window.MathJax = {
   }
 };
 
-document.addEventListener("DOMContentLoaded", () => {
-    MathJax.typesetPromise();
-});
+if (typeof document$ !== "undefined") {
+  document$.subscribe(() => {
+    if (typeof MathJax !== "undefined" && MathJax.typesetPromise) {
+      MathJax.typesetClear();
+      MathJax.texReset();
+      MathJax.typesetPromise();
+    }
+  });
+} else {
+  document.addEventListener("DOMContentLoaded", () => {
+    if (typeof MathJax !== "undefined" && MathJax.typesetPromise) {
+      MathJax.typesetPromise();
+    }
+  });
+}
+

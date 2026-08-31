@@ -3,59 +3,81 @@
 This tutorial covers the final stage of the HyTOM workflow: using a trained neural surrogate to design optimal macroscopic structures with local unit-cell metamaterials.
 
 ## 1. Setting Up the Global Problem
-HyTOM uses a structured approach to define your design problem, load cases, and boundary conditions.
+HyTOM uses structured configuration classes to define your design problem, material surrogate, and solver parameters.
 
-### Configuration
-Open `workflows/run_optimization.py` and set your domain size and discretization:
+### Problem Configuration
+You can define domain dimensions, mesh discretization, boundary conditions, and loads using `ProblemConfig` or presets in `problems/problems.py`:
 ```python
-LX, LY, LZ = 600.0, 100.0, 40.0  # Dimensions in mm
-NELX, NELY, NELZ = 30, 5, 2      # FEA elements
+from hytom.macroscale.config import ProblemConfig
+
+problem_cfg = ProblemConfig(
+    name="MBB_BEAM",
+    lx=600.0, ly=100.0, lz=100.0,   # Dimensions in mm
+    nx=60, ny=10, nz=5,            # FEA discretization
+    load_mag=-100.0                # Applied load in N
+)
 ```
 
+
 ## 2. Defining Optimization Parameters
-You can specify the target material, volume constraints, and solver settings in the `config` objects.
+Specify the target material, volume constraints, and solver settings in the config objects.
 
 ### Step 1: Material Config
 Point to your trained PINN surrogate from Tutorial 02:
 ```python
-mat_cfg = NeuralMaterialConfig(nn_model_dir="results/neural_surrogate_model/bcc_25")
+from hytom.macroscale.config import NeuralMaterialConfig
+
+mat_cfg = NeuralMaterialConfig(
+    nn_model_dir="TPU70A/bcc_25/neural_surrogate_model"
+)
 ```
 
 ### Step 2: Optimization Config
-Set target volume and filtering radius:
+Set target volume fraction, filter radius, optimizer type, and load stepping:
 ```python
-opt_cfg = OptimizationConfig(
+from hytom.macroscale.config import NeuralOptimizationConfig
+
+opt_cfg = NeuralOptimizationConfig(
     target_vol=0.5,
-    filter_radius=60.0,
-    n_load_steps=5
+    filter_radius=20.0,
+    optimizer_type="MMA",       # "MMA" or "OC"
+    lattice_type="GRADED",
+    n_load_steps_baseline=5,
+    n_load_steps_opt=10,
+    n_load_steps_verify=10
 )
 ```
 
 ## 3. Running the Optimization Loop
-HyTOM executes a multi-phase optimization:
-- **Phase 1**: Solves a solid baseline to initialize the stress field.
-- **Phase 2**: Iteratively updates local lattice volume fractions to meet the compliance target.
+HyTOM executes a multi-phase optimization via `NeuralApp`:
+- **Phase 1**: Solves a solid baseline to initialize the displacement and stress fields.
+- **Phase 2**: Iteratively updates local lattice volume fractions using adjoint sensitivity analysis to meet the compliance target.
+- **Phase 3**: Verifies the final heterogeneous design under full load.
 
 ### Execution
 Run the optimization script:
 ```bash
-python workflows/run_optimization.py
+python workflows/neural_topopt.py
 ```
+Or interactively through [`workflows/03_Topology_Optimization.ipynb`](https://github.com/hithesh139/HyTOM/blob/main/workflows/03_Topology_Optimization.ipynb).
 
-Results (including `.vtu` files and logs) will be saved to `HyTOM_Results/bcc_25/mbb_beam/`.
+Results (including `.vtu` files and convergence logs) will be saved to `HyTOM_Results/`.
 
 ## 4. Visualizing Results
-The optimization output consists of 3D density fields and displacement vectors.
+The optimization output consists of 3D density fields, displacement vectors, and stress fields.
 
 ### Visualizing with PyVista
-HyTOM has built-in visualization support using **PyVista**. At the end of the `run_optimization.py` script:
+HyTOM outputs standard VTU files ready for post-processing:
 ```python
-mesh = pv.read("HyTOM_Results/bcc_25/mbb_beam/phase2_last_step.vtu")
-mesh.plot(scalars="rho", show_edges=True)
+import pyvista as pv
+
+mesh = pv.read("HyTOM_Results/phase2_last_step.vtu")
+mesh.plot(scalars="rho", show_edges=True, cmap="viridis")
 ```
-You can also open the `.vtu` files directly in **ParaView** to inspect stress, strain, or apply the "Warp By Vector" filter to see the deformed structure.
+You can also open `.vtu` files directly in **ParaView** to inspect Von Mises stress, principal strains, or apply the **Warp By Vector** filter.
 
 ---
 
 ## 🎉 Congratulations!
 You have successfully completed a full multiscale design cycle with HyTOM.
+

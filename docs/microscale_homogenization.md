@@ -1,4 +1,4 @@
-# 3. Microscale Homogenization
+# Microscale Homogenization
 
 The microscale module (`src/hytom/microscale/`) is responsible for characterizing the mechanical response of Representative Volume Elements (RVEs)—the repeating 3D unit cells of our lattice architectures.
 
@@ -8,7 +8,8 @@ The microscale module (`src/hytom/microscale/`) is responsible for characterizin
 
 HyTOM characterizes a lattice by applying a prescribed **Macroscopic Deformation Gradient ($F_{macro}$)** to the RVE boundaries. The internal nodes then relax to minimize the total strain energy, subject to **Periodic Boundary Conditions (PBCs)**.
 
-### 2.1 Periodic Boundary Mapping
+### 1.1 Periodic Boundary Mapping
+
 To enforce periodicity efficiently, HyTOM "ties" corresponding boundary nodes together. This reduces the number of Degrees of Freedom (DOFs) while ensuring that opposite faces of the unit cell deform identically.
 
 ```mermaid

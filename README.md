@@ -118,18 +118,19 @@ HyTOM/
 3.  **Run Optimization**:
     Execute a multiscale beam optimization using a pre-trained surrogate:
     ```bash
-    python workflows/run_optimization.py --config configs/mbb_beam.yaml
+    python workflows/neural_topopt.py
     ```
 
 ---
 
-## 🔍 Scientific Verification
+## 🔍 Verification & Testing
 
-HyTOM is rigorously validated against commercial FEA (Abaqus) and experimental data. Run the test suite to verify the physics kernels:
+HyTOM includes comprehensive verification suites. Run the test suite to verify the physics and optimization kernels:
 
 ```bash
 pytest -v
 ```
+
 
 ---
 

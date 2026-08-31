@@ -1,6 +1,7 @@
-# 5. Neural Topology Optimization
+# Neural Topology Optimization
 
 The macroscale module (`src/hytom/macroscale/`) is the central orchestrator of the multiscale design loop. It integrates the neural surrogates into a global structural optimization framework accelerated by JAX.
+
 
 ---
 

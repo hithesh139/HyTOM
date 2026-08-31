@@ -60,20 +60,21 @@ plugins:
 
 nav:
   - Home: index.md
-  - Quick Start: 00_quick_start.md
-  - 1. Geometry & Lattices: 01_geometry_and_lattices.md
-  - 2. Material Models: 02_material_models.md
+  - Quick Start: quick_start.md
+  - 1. Geometry & Lattices: geometry_and_lattices.md
+  - 2. Material Models: material_models.md
   - 3. Microscale Homogenization:
-      - Homogenization Deep-Dive: 03_microscale_homogenization.md
-      - Data Cleaning: 02.5_data_cleaning_and_filtering.md
-  - 4. Neural Surrogates: 04_neural_surrogates.md
-  - 5. Neural Topology Optimization: 05_macroscale_optimization.md
-  - 6. Abaqus Validation: 06_abaqus_validation.md
+      - Homogenization Deep-Dive: microscale_homogenization.md
+      - Data Cleaning: data_cleaning.md
+  - 4. Neural Surrogates: neural_surrogates.md
+  - 5. Neural Topology Optimization: macroscale_optimization.md
   - Tutorials:
       - Overview: tutorials/index.md
       - 01. Homogenization: tutorials/01_homogenization.md
       - 02. PINN Training: tutorials/02_training.md
       - 03. Optimization: tutorials/03_optimization.md
-  - Benchmarking: 06_benchmarking.md
+  - Benchmarking: benchmarking.md
   - API Reference: api.md
   - References: references.md
+
+

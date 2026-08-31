@@ -1,6 +1,7 @@
-# 2. Material Models and Constitutive Laws
+# Material Models and Constitutive Laws
 
 HyTOM is built on the foundations of nonlinear continuum mechanics. This page details the hyperelastic constitutive models and the flexible formulation registry used across the framework.
+
 
 ---
 

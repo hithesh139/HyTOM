@@ -5,12 +5,6 @@ build
 HyTOM.egg-info
 Model_unknown_
 Model_unknown_data
-TPU70A*/
-thesis*/
+TPU70A/
 workflows/
-hpc/
-abaqus_validation*/
-local_run*/
-old*/
-scratch/
 site/

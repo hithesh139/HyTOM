@@ -1,6 +1,7 @@
-# 4. Neural Surrogate Models
+# Neural Surrogate Models
 
 The neural surrogate module (`src/hytom/neural/`) is the high-performance bridge between scales. It replaces expensive microscale FEA with a fast, differentiable neural network that predicts the material's mechanical response with millisecond latency.
+
 
 ---
 

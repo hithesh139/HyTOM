@@ -1,6 +1,7 @@
-# 02.5 Data Processing and Integrity
+# Data Processing and Integrity
 
 High-fidelity neural surrogates require clean, physically consistent training datasets. The `DataProcessor` module (`src/hytom/microscale/processing.py`) implements a multi-stage pipeline to filter numerical artifacts and outliers from raw homogenization results.
+
 
 ---
 
