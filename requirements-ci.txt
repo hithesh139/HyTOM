@@ -1,0 +1,25 @@
+# CPU-only dependencies for CI. Mirrors [project.dependencies] in pyproject.toml,
+# minus jax[cuda], so CI does not download the CUDA wheels.
+jax[cpu]
+numpy
+scipy
+matplotlib
+tqdm
+pandas
+pyyaml
+pyvis
+networkx
+trimesh
+meshio
+jaxopt
+optimistix
+optax
+flax
+jaxtyping
+typeguard
+pyvista
+optuna
+h5py
+nlopt
+pyamg
+pytest
