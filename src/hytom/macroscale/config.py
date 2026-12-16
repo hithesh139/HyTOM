@@ -45,10 +45,11 @@ class OptimizationConfig:
 class NeuralOptimizationConfig(OptimizationConfig):
     """Lattice-specific settings for Multiscale Topology Optimization."""
     lattice_pitch: float = 20.0 
-    lattice_type: str = "GRADED"  
+    lattice_type: str = "GRADED"  # "GRADED" or "BINARY" design mode
     allow_removal: bool = True    
     
     # Synthesis (Phase 4)
+    synthesis_lattice: str = "bcc"  # unit-cell topology used to tile the final design
     synthesis_res: int = 20
     synthesis_smooth: bool = True
     calibration_path: Optional[str] = None

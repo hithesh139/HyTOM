@@ -2,8 +2,9 @@
 import numpy as np
 from .lattice import get_lattice_struts
 from .mesh import LatticeMesher
-import pyvista as pv
 import meshio
+
+from ..utils.optional import require_pyvista
 
 class LatticeGraphGenerator:
     def __init__(self, domain_size=1.0):
@@ -75,6 +76,7 @@ class LatticeGraphGenerator:
                  try:
                     print("[Graph] Smoothing mesh in-memory...")
                     tmp_meshio = meshio.Mesh(points=points, cells=[("hexahedron", cells)])
+                    pv = require_pyvista("smooth volume calculation")
                     pv_raw = pv.from_meshio(tmp_meshio)
                     raw_surf = pv_raw.extract_surface(algorithm='dataset_surface')
                     smoothed = raw_surf.smooth_taubin(

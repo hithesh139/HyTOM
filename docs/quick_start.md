@@ -21,9 +21,12 @@ chmod +x setup_env.sh
 conda activate HyTOM
 ```
 
-Alternatively, for a lightweight installation via pip:
+Alternatively, install with pip (Python 3.10+). The default install is CPU-only:
 ```bash
-pip install -e .
+pip install -e .            # core, CPU
+pip install -e ".[cuda]"    # + NVIDIA GPU support (CUDA 12)
+pip install -e ".[viz]"     # + PyVista/Trame for smoothing, .ply export and 3D plots
+pip install -e ".[amg]"     # + pyamg for the solver="amg" homogenization option
 ```
 
 ---
@@ -43,7 +46,7 @@ python -c "import jax; print(f'JAX Version: {jax.__version__}'); print(f'Devices
 The HyTOM workflow consists of three primary stages: data generation, surrogate training, and structural optimization.
 
 ### Step 1: Characterize a Lattice (Homogenization)
-Characterize the mechanical behavior of a unit cell (e.g. BCC lattice) using `workflows/01_Lattice_Homogenization.ipynb` or via Python:
+Characterize the mechanical behavior of a unit cell (e.g. BCC lattice) via Python:
 ```python
 from hytom.geometry.mesh import LatticeMesher
 from hytom.microscale.homogenization import VoxelHomogenization
@@ -56,34 +59,32 @@ points, cells = mesher.generate_voxel_mesh(
     lattice_type="bcc", 
     thickness=0.25
 )
-homogenizer = VoxelHomogenization(nodes=points, connectivity=cells, solver="amg")
+homogenizer = VoxelHomogenization(nodes=points, connectivity=cells, solver="amg")  # needs the [amg] extra
 ```
 
 
 ### Step 2: Train the PINN Surrogate
-Train a physics-informed neural network to learn the lattice's energy potential:
-```bash
-python workflows/train_pinn_surrogates.py --lattice bcc_25 --epochs 1000
-```
-Or interactively using `workflows/02_Surrogate_Training.ipynb`.
+Train a physics-informed neural network to learn the lattice's energy potential, as shown in
+[Tutorial 02](tutorials/02_training.md). To try the pipeline without homogenization data, use the bundled demo
+surrogate in `examples/models/demo_neohookean` (rebuild it with `python scripts/make_demo_surrogate.py`).
 
 ### Step 3: Run Multiscale Optimization
 Execute the design loop to optimize a 3D structural problem:
 ```bash
-python workflows/neural_topopt.py
+python examples/quickstart.py                       # small beam, demo surrogate
+python examples/quickstart.py --full --nn-model-dir path/to/neural_surrogate_model
 ```
-Or interactively using `workflows/03_Topology_Optimization.ipynb`.
 
 ---
 
 ## 4. Visualization
 
 HyTOM results are exported in the scientific **VTU** format.
--   **ParaView**: Open the `.vtu` files in `results/` for advanced post-processing.
--   **Integrated Python (PyVista)**: View optimized topologies directly using PyVista:
+-   **ParaView**: Open the `.vtu` files in `RESULTS/quickstart/` for advanced post-processing.
+-   **Integrated Python (PyVista, `[viz]` extra)**: View optimized topologies directly using PyVista:
     ```python
     import pyvista as pv
-    mesh = pv.read("HyTOM_Results/phase2_last_step.vtu")
+    mesh = pv.read("RESULTS/quickstart/opt_step_02_it_final.vtu")
     mesh.plot(scalars="rho", show_edges=True)
     ```
 

@@ -67,7 +67,7 @@ class VoxelHomogenization:
             raise ValueError(f"Invalid solver '{self.solver}'. Valid options are {valid_solvers}")
         
         if self.solver == 'amg' and pyamg is None:
-            raise ImportError("pyamg is required for the 'amg' solver.")
+            raise ImportError("pyamg is required for the 'amg' solver. Install it with: pip install \"HyTOM[amg]\"")
         
         self.mins = np.min(nodes, axis=0)
         self.maxs = np.max(nodes, axis=0)

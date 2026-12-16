@@ -2,11 +2,11 @@ import os
 import time
 import numpy as np
 import meshio
-import pyvista as pv
 import matplotlib.pyplot as plt
 from typing import Optional, Callable
 
 from .mesh import LatticeMesher
+from ..utils.optional import require_pyvista
 
 def derive_mapping_function(data_path: str, normalization: float = 20.0) -> Callable[[float], float]:
     """
@@ -19,6 +19,10 @@ def derive_mapping_function(data_path: str, normalization: float = 20.0) -> Call
     Returns:
         callable: A function f(rho) that returns relative thickness.
     """
+    if not os.path.exists(data_path):
+        print(f"[Tiling] No calibration data at {data_path}; using the default sqrt VF -> thickness mapping. "
+              "Set calibration_path to a training_data.npz with 'vf' and 't' for a calibrated mapping.")
+        return lambda rho: 0.5 * np.sqrt(np.clip(rho, 0, 1))
     print(f"Loading calibration data from {data_path}...")
     try:
         data = np.load(data_path)
@@ -215,6 +219,7 @@ def generate_graded_structure(
         cells_with_count = np.hstack([np.full((len(total_cells), 1), 8), total_cells])
         cells_flat = cells_with_count.flatten()
         
+        pv = require_pyvista("smoothed surface export (smooth=True)")
         grid = pv.UnstructuredGrid(cells_flat, cell_types, total_points)
         surf = grid.extract_surface(algorithm='dataset_surface')
         smoothed = surf.smooth_taubin(n_iter=50, pass_band=0.05, non_manifold_smoothing=True, normalize_coordinates=True)

@@ -34,8 +34,7 @@ homogenizer = VoxelHomogenization(
 results = homogenizer.run_multiaxial_sampling(n_samples=50)
 ```
 
-
-You can also run the full pipeline interactively using [`workflows/01_Lattice_Homogenization.ipynb`](https://github.com/hithesh139/HyTOM/blob/main/workflows/01_Lattice_Homogenization.ipynb).
+The `"amg"` solver needs the optional `pyamg` package (`pip install -e ".[amg]"`); `"optimistix_lbfgs"` works without it.
 
 The raw outputs will be saved to your configured output directory, such as `TPU70A/bcc_25/homogenization_data/raw_data/`.
 
