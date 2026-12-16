@@ -99,7 +99,7 @@ class NeuralApp(BaseTopologyApp):
                 pitch=self.cfg.lattice_pitch, 
                 output_file=lattice_out, 
                 resolution=self.cfg.synthesis_res,
-                lattice_type=self.cfg.lattice_type.lower(),
+                lattice_type=self.cfg.synthesis_lattice.lower(),
                 smooth=self.cfg.synthesis_smooth,
                 calibration_path=self.cfg.calibration_path,
                 min_rho=self.cfg.rho_min,

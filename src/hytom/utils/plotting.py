@@ -24,7 +24,7 @@ try:
     HAS_PLOTLY = True
 except ImportError:
     HAS_PLOTLY = False
-    logger.warning("Plotly not found. Interactive plotting will be disabled.")
+    logger.info("Plotly not found. Interactive plotting will be disabled.")
 
 try:
     import optuna.visualization as opt_vis

@@ -55,13 +55,13 @@ HyTOM executes a multi-phase optimization via `NeuralApp`:
 - **Phase 3**: Verifies the final heterogeneous design under full load.
 
 ### Execution
-Run the optimization script:
+[`examples/quickstart.py`](https://github.com/hithesh139/HyTOM/blob/main/examples/quickstart.py) wires these pieces
+together (problem setup, `FEAModel`, `NeuralHyperelasticSolver`, `LatticeMapper`, `DensityFilter`, `NeuralApp`):
 ```bash
-python workflows/neural_topopt.py
+python examples/quickstart.py --full --nn-model-dir TPU70A/bcc_25/neural_surrogate_model
 ```
-Or interactively through [`workflows/03_Topology_Optimization.ipynb`](https://github.com/hithesh139/HyTOM/blob/main/workflows/03_Topology_Optimization.ipynb).
 
-Results (including `.vtu` files and convergence logs) will be saved to `HyTOM_Results/`.
+Results (including `.vtu` files and convergence logs) will be saved to the output directory (`RESULTS/quickstart/` by default).
 
 ## 4. Visualizing Results
 The optimization output consists of 3D density fields, displacement vectors, and stress fields.
@@ -71,7 +71,7 @@ HyTOM outputs standard VTU files ready for post-processing:
 ```python
 import pyvista as pv
 
-mesh = pv.read("HyTOM_Results/phase2_last_step.vtu")
+mesh = pv.read("RESULTS/quickstart/opt_step_02_it_final.vtu")
 mesh.plot(scalars="rho", show_edges=True, cmap="viridis")
 ```
 You can also open `.vtu` files directly in **ParaView** to inspect Von Mises stress, principal strains, or apply the **Warp By Vector** filter.

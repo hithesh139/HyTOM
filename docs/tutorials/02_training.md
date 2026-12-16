@@ -23,14 +23,14 @@ surrogate = SurrogateModel(
 ## 2. Launching the Training Loop
 Ensure your `training_data.npz` (from Tutorial 01) is in place.
 
-### CLI Execution
-Run the automated training script:
-```bash
-python workflows/train_pinn_surrogates.py --lattice bcc_25 --epochs 2500
+### Training
+```python
+surrogate.train(dataset, output_dir="TPU70A/bcc_25/neural_surrogate_model", epochs=2500)
 ```
-Or use the interactive notebook [`workflows/02_Surrogate_Training.ipynb`](https://github.com/hithesh139/HyTOM/blob/main/workflows/02_Surrogate_Training.ipynb).
+[`scripts/make_demo_surrogate.py`](https://github.com/hithesh139/HyTOM/blob/main/scripts/make_demo_surrogate.py) is a
+complete, runnable example of this loop on synthetic data.
 
-The script will:
+Training will:
 1.  **Load Data**: Tensors are moved to the GPU/TPU (via `jax.device_put`).
 2.  **Optimize**: Uses the **Adam** optimizer from the `optax` library with exponential learning rate decay.
 3.  **Monitor Loss**: Tracks composite Energy Loss and 2nd PK Stress Loss:

@@ -11,10 +11,9 @@ name = "HyTOM"
 version = "0.1.0"
 description = "Nonlinear Multiscale Topology Optimization"
 readme = "README.md"
-requires-python = ">=3.8"
+requires-python = ">=3.10"
 dependencies = [
     "jax",
-    "jax[cuda]",
     "jaxlib",
     "numpy",
     "scipy",
@@ -31,14 +30,20 @@ dependencies = [
     "flax",
     "jaxtyping",
     "typeguard",
-    "pyvista",
     "optuna",
     "h5py",
-    "trame",
     "nlopt",
+    "pyyaml",
 ]
 
 [project.optional-dependencies]
+# GPU acceleration (NVIDIA, CUDA 12). CPU-only installs need no extra.
+cuda = ["jax[cuda12]"]
+# 3D visualization, surface smoothing and smoothed .ply export.
+viz = ["pyvista", "trame", "plotly"]
+# Algebraic multigrid solver for microscale homogenization (solver="amg").
+amg = ["pyamg"]
+all = ["HyTOM[cuda,viz,amg]"]
 dev = [
     "pytest",
     "pytest-cov",
@@ -59,6 +64,9 @@ docs = [
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 python_files = "test_*.py"
+markers = [
+    "slow: end-to-end runs (deselect with -m 'not slow')",
+]
 filterwarnings = [
     "ignore:JAXopt is no longer maintained:DeprecationWarning",
 ]
@@ -72,7 +80,7 @@ ignore = ["PLR0913", "PLR2004"]
 known-first-party = ["hytom"]
 
 [tool.mypy]
-python_version = "3.8"
+python_version = "3.10"
 warn_return_any = true
 warn_unused_configs = true
 disallow_untyped_defs = false

@@ -17,8 +17,8 @@ fi
 
 # Step 2: Create Conda Environment (if not exists)
 if ! conda info --envs | grep -q "$ENV_NAME"; then
-    echo "Creating conda environment '$ENV_NAME' with Python 3.10..."
-    conda create -n "$ENV_NAME" python=3.10 -y
+    echo "Creating conda environment '$ENV_NAME' with Python 3.11..."
+    conda create -n "$ENV_NAME" python=3.11 -y
 else
     echo "Conda environment '$ENV_NAME' already exists."
 fi
@@ -32,9 +32,16 @@ echo "Activating '$ENV_NAME' environment..."
 # We suggest using 'conda run' or providing activation instructions.
 
 # Step 5: Install HyTOM in editable mode with all dependencies
-echo "Installing HyTOM in editable mode [dev,docs]..."
+EXTRAS="viz,amg,dev,docs"
+if command -v nvidia-smi &> /dev/null; then
+    echo "NVIDIA GPU detected: adding the CUDA extra."
+    EXTRAS="cuda,$EXTRAS"
+else
+    echo "No NVIDIA GPU detected: installing CPU-only JAX."
+fi
+echo "Installing HyTOM in editable mode [$EXTRAS]..."
 conda run -n "$ENV_NAME" pip install --upgrade pip
-conda run -n "$ENV_NAME" pip install -e ".[dev,docs]"
+conda run -n "$ENV_NAME" pip install -e ".[$EXTRAS]"
 
 # Step 6: Verify JAX installation
 echo "Verifying JAX installation..."

@@ -1,9 +1,10 @@
 import os
 import meshio
-import pyvista as pv
 import numpy as np
 import jax.numpy as jnp
 from typing import Optional
+
+from .optional import require_pyvista
 
 class IOUtils:
     """
@@ -107,6 +108,7 @@ class IOUtils:
         """Saves smoothed surface mesh."""
         if points is None: return
 
+        pv = require_pyvista("save_smoothed_surface")
         tmp_meshio = meshio.Mesh(points=points, cells=[("hexahedron", cells)])
         pv_raw = pv.from_meshio(tmp_meshio)
         raw_surf = pv_raw.extract_surface(algorithm='dataset_surface')
