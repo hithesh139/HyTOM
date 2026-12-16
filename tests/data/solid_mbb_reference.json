@@ -1,0 +1,12 @@
+{
+  "compliance": 0.019702284648082914,
+  "volume_fraction": 0.4999999910441806,
+  "final_objective": 0.00010235027469808127,
+  "max_displacement": 0.40221713987650953,
+  "n_obj_evals": 20,
+  "rho_shape": [
+    96
+  ],
+  "rho_min": 0.0009475032584239394,
+  "rho_max": 1.0
+}
